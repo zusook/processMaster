@@ -1,0 +1,60 @@
+appId: com.yourname.progressmaster  # 你的包名
+productName: 进度大师               # 安装后的软件名
+
+# 👇👇👇 【核心修复】新增这一行 👇👇👇
+compression: store
+# 👆👆👆 意思是“只存储不压缩”，能完美避开 7-Zip 报错
+
+directories:
+  output: dist/${version}
+
+files:
+  - out/**/*
+  - '!**/*.d.ts'
+  - '!src/*'
+
+asar: true
+
+# Windows 专属配置
+win:
+  icon: resources/icon.ico  # 确保你有这个图标，没有就删掉这行用默认的
+  target:
+    - target: nsis          # nsis 就是我们常见的“下一步、下一步”安装包
+      arch:
+        - x64
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+# 安装包细节配置
+nsis:
+  oneClick: false           # false = 允许用户自己选择安装路径 D盘/E盘
+  perMachine: false         # false = 不需要管理员权限也能装
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 进度大师
+
+mac:
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    - NSCameraUsageDescription: Application requests access to the device's camera.
+    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
+    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
+    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+  notarize: false
+dmg:
+  artifactName: ${name}-${version}.${ext}
+linux:
+  target:
+    - AppImage
+    - snap
+    - deb
+  maintainer: electronjs.org
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+npmRebuild: false
+publish:
+  provider: generic
+  url: https://example.com/auto-updates
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/

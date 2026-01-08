@@ -1,0 +1,73 @@
+/* src/renderer/src/assets/main.css */
+
+:root {
+  /* --- 默认变量 (会被 App.vue 的 JS 动态覆盖) --- */
+  --primary: #6366f1;
+  --primary-light: rgba(99, 102, 241, 0.25);
+  --primary-dark: #4338ca;
+
+  /* 核心：现代化背景系统 */
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --card-bg: rgba(255, 255, 255, 0.65); /* 核心：高透明度以支持毛玻璃 */
+  --card-border: rgba(255, 255, 255, 0.4);
+
+  /* 文字颜色 */
+  --text-main: #1e293b;
+  --text-sub: #64748b;
+  --text-light: #94a3b8;
+
+  /* 阴影系统 */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --track-bg: rgba(0, 0, 0, 0.05);
+
+  /* 给一个默认值，防止报错 */
+  --theme-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+
+  /* 现代化字体栈 */
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+
+  /* 默认显示主题渐变 */
+  background-image: var(--theme-gradient);
+
+  /* 背景通用设置 */
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* 平滑过渡 */
+  transition: all 0.5s ease;
+  box-sizing: border-box;
+
+  /* 禁止文本被意外选中 (App质感) */
+  user-select: none;
+}
+/* 👇 确保这段代码在文件最底部 👇 */
+html.has-custom-bg body {
+  /* 必须加 !important 这里的权重才能覆盖掉上面的渐变 */
+  background-image: var(--bg-image) !important;
+}
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
+
+/* 全局输入框/按钮重置 */
+input, button, textarea { font-family: inherit; }
+button { cursor: pointer; }
+
+/* 焦点状态美化 */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
